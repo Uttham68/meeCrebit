@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --accent: #10b981;
+    --accent-bright: #22ff88;
+  }
+
+  html,
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+/* Smooth Orbit-style emerald gradient text */
+.text-emerald-gradient {
+  background: linear-gradient(303deg, #22ff88 12%, #10b981 62%, #0b6e4f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Orbit-style CTA pill hover glowing gradient border ring */
+.cta-glow-ring {
+  padding: 2.5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-glow-ring:hover {
+  background: linear-gradient(135deg, #22ff88 0%, #ffffff 55%, #10b981 100%);
+  box-shadow: 0 0 28px -4px rgba(16, 185, 129, 0.55);
+}
+
+.cta-glow-ring:active {
+  transform: scale(0.96);
+}
+
+/* CSS bottom dissolves (zero harsh seam edges) */
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000000 45%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000000 45%, transparent 98%);
+}
+
+.mask-fade-phones {
+  -webkit-mask-image: linear-gradient(to bottom, #000000 22%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000000 22%, transparent 98%);
+}
+
+/* Seamless GPU-accelerated bottom marquee */
+@keyframes meecrebit-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-ring-cw {
+  animation: orbit-cw 22s linear infinite;
+}
+
+.orbit-ring-ccw {
+  animation: orbit-ccw 26s linear infinite;
+}
+
+.orbit-badge-counter-cw {
+  animation: orbit-ccw 22s linear infinite;
+}
+
+.orbit-badge-counter-ccw {
+  animation: orbit-cw 26s linear infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: meecrebit-marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .orbit-ring-cw,
+  .orbit-ring-ccw,
+  .orbit-badge-counter-cw,
+  .orbit-badge-counter-ccw {
+    animation: none;
+  }
+}

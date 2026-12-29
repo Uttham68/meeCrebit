@@ -16,6 +16,16 @@
 local.properties
 .env
 debug.keystore
+*.jks
+*.keystore
+landing-page/node_modules/
+landing-page/dist/
+keystore.properties
+my-upload-key
+*.pem
+app/release/
+landing-page/public/downloads/*.apk
+Thumbs.db
 
 # Project exclude paths
 /app/
