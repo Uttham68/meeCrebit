@@ -2,7 +2,7 @@ export const APK_CONFIG = {
   // Hosted via GitHub Releases (always upload the latest signed APK as `meeCrebit.apk`).
   downloadUrl: 'https://github.com/Uttham68/meeCrebit/releases/latest/download/meeCrebit.apk',
   fileName: 'meeCrebit.apk',
-  version: 'v1.0',
+  version: 'v1.0.1',
   minAndroid: 'Android 7.0+',
   permissionsNote: 'Zero internet permission',
   supportEmail: 'support@meecrebit.app',
